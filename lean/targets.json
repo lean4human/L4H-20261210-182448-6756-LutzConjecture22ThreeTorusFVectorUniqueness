@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-182448-6756-LutzConjecture22ThreeTorusFVectorUniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K$ and $L$ be finite abstract simplicial complexes whose geometric realizations are each homeomorphic to the three-torus $T^3=(S^1)^3$. Suppose that both complexes have f-vector $(15,105,180,90)$. Must $K$ and $L$ be simplicially isomorphic?",
+          "title": "Lutz’s Conjecture 22 on the three-torus triangulation with f-vector (15,105,180,90)",
+          "value": "The conjecture asks whether the prescribed face counts determine the simplicial isomorphism class among triangulations of the three-torus."
+        },
+        "zh": {
+          "statement": "设 $K$ 和 $L$ 是两个有限抽象单纯复形，且其几何实现均同胚于三维环面 $T^3=(S^1)^3$。若两者的 f 向量均为 $(15,105,180,90)$，则 $K$ 与 $L$ 是否必然单纯同构？",
+          "title": "Lutz 猜想 22：指定 f 向量的三维环面三角剖分唯一性",
+          "value": "该猜想询问指定的各维面数能否在三维环面的三角剖分中唯一确定单纯同构类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frank H. Lutz"
+        ],
+        "locator": "Lutz (2005), Conjecture 22, as explicitly restated in Section 1, paragraph 2 of Lee–Lim–Nevo, arXiv:2611.15358v1.",
+        "path": "README.md",
+        "prior_credit": "Frank H. Lutz posed the fixed-f-vector uniqueness conjecture. Kühnel and Lassmann supplied the 15-vertex construction in 1984. Lee, Lim and Nevo establish the minimum of 15 in Theorem A and explicitly record the uniqueness question as open.",
+        "revision": "9098e56d64c73a04150897d5fea91381cea13252",
+        "sha256": "f34ff7bc041c4ddb96e1c4d13a2480e8c94410d967ce0d7ddce076a57265e69d"
+      },
+      "state": "preparing",
+      "target_digest": "c3138e2e824893511d1f6068c3fe5325b0d3047c9683f28fd8f1022eebb7f627"
+    }
+  }
 }
