@@ -24,6 +24,30 @@
           "value": "该猜想询问指定的各维面数能否在三维环面的三角剖分中唯一确定单纯同构类。"
         }
       },
+      "review": {
+        "boundary_cases": "Exactly ninety tetrahedra and the cardinality cap fix dimension three. All singleton vertices are present. Downward closure admits the empty face, which contributes no barycentric point because the coordinates must sum to one.",
+        "correspondence": {
+          "conclusion": "The positive conjecture asserts existence of a bijection of the two vertex sets that preserves face membership in both directions. A counterexample would be a pair that meets all hypotheses and lacks any such bijection.",
+          "correspondence": "Transport each fifteen-element vertex set to Fin 15. This preserves face counts, induces a coordinate-reindexing homeomorphism of realizations and identifies a vertex bijection with a permutation of Fin 15.",
+          "definitions": "The finite abstract complexes are downward-closed families of vertex subsets containing every singleton vertex face. Realization uses nonnegative real coordinates summing to one, with support in a face. The torus is the product of three copies of the unit circle in the complex plane.",
+          "hypotheses": "The realization of each of two arbitrary complexes must admit a homeomorphism to the three-torus. Each must have exactly 15 vertices, 105 edges, 180 triangles and 90 tetrahedra, with no higher-dimensional faces.",
+          "reviewer": "site-review-FKs8e5nhnZ_9P8fY5PhvHXdVOwitE3FmXwf6olx_KYg",
+          "scope": "The source treats vertex minimality and uniqueness as separate claims. Theorem A proves the three-dimensional vertex minimum. The target fixes the complete f-vector of the three-dimensional example and asserts its uniqueness up to simplicial isomorphism.",
+          "source_statement": "The fixed arXiv:2611.15358v1, Section 1, paragraph 2 attributes the uniqueness of the Kühnel–Lassmann three-torus triangulation for its f-vector to Lutz (2005), Conjecture 22. The paragraph reports the construction and all four counts."
+        },
+        "dependencies": "The target uses Mathlib Finset, the real and complex numbers, the complex unit sphere, homeomorphisms and vertex permutations. The cited example supplies existence. The topic CI carries out elaboration of the frozen statement.",
+        "domains": "Both complexes range over finite abstract simplicial complexes with fifteen actual vertices after independent relabeling. The realization carries the inherited topology on real barycentric coordinates and the torus carries the topology on the product of three circles.",
+        "evidence": {
+          "audit_sha256": "697afd9d3e7030101ee4ef824b45d70b7f17b8a1302c78beaf4a7c7202567d44",
+          "owner_pull_request": 1,
+          "proposal_sha256": "350633deeae74f69eb097bcaf52a52c016349357700f0f016cfbd7b65f9744c0"
+        },
+        "nonvacuity": "The cited 1984 construction realizes the three-torus with these exact face counts. By using it as a member of the family and composing simplicial isomorphisms, pairwise uniqueness is equivalent to uniqueness relative to the example.",
+        "preparer": "site-publication-9098e56d64c73a04150897d5fea91381cea13252",
+        "reviewer": "site-review-FKs8e5nhnZ_9P8fY5PhvHXdVOwitE3FmXwf6olx_KYg",
+        "source_sha256": "f34ff7bc041c4ddb96e1c4d13a2480e8c94410d967ce0d7ddce076a57265e69d",
+        "target_digest": "c3138e2e824893511d1f6068c3fe5325b0d3047c9683f28fd8f1022eebb7f627"
+      },
       "source": {
         "authors": [
           "Frank H. Lutz"
@@ -34,7 +58,7 @@
         "revision": "9098e56d64c73a04150897d5fea91381cea13252",
         "sha256": "f34ff7bc041c4ddb96e1c4d13a2480e8c94410d967ce0d7ddce076a57265e69d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c3138e2e824893511d1f6068c3fe5325b0d3047c9683f28fd8f1022eebb7f627"
     }
   }
