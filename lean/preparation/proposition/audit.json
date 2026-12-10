@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Downward closure forces the empty face from a singleton. It contributes no face in dimensions zero and above and supplies no barycentric point.",
+      "clause": "finite-complexes",
+      "conclusion": "The structure supplies the two objects compared in the uniqueness conclusion. The target requires a simplicial isomorphism between qualifying objects.",
+      "definitions": "The finite family of subsets is downward closed. Every singleton is a face, so the entire Fin 15 is the actual vertex set of each complex.",
+      "dependencies": "The structure uses Mathlib finite sets and the subtype of natural numbers less than fifteen as vertex labels.",
+      "hypotheses": "Fifteen vertices are required by the f-vector, so choosing the labels Fin 15 preserves the possible inputs up to relabeling.",
+      "nonvacuity": "The cited fifteen-vertex construction supplies a finite complex once its actual vertices are labeled by Fin 15.",
+      "quantifiers": "The binder at line 40 universally quantifies two arbitrary members of this structure. Their original vertex sets may be relabeled independently.",
+      "scope_and_credit": "These finite objects formalize the triangulations discussed in Lee–Lim–Nevo Section 1, paragraph 2. The common label set is a representation of their vertex sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Support can lie in any face, including a proper subface. The real coordinate space and the subtype topology give the usual finite realization.",
+      "clause": "three-torus-homeomorphisms",
+      "conclusion": "These are the two topological antecedents for the combinatorial isomorphism conclusion on line 45.",
+      "definitions": "Lines 24–31 define the space of real barycentric coordinates supported in a face and the product of three complex unit circles.",
+      "dependencies": "The target uses Mathlib real numbers, finite sums, the complex metric sphere, the finite product topology and Homeomorph.",
+      "hypotheses": "Each realization is homeomorphic to the same product torus. The maps are continuous bijections with continuous inverses.",
+      "nonvacuity": "The cited Kühnel–Lassmann construction attains the required topological type, as described in the paper.",
+      "quantifiers": "The target takes a Nonempty homeomorphism type independently for each universally quantified complex.",
+      "scope_and_credit": "The product of three circles appears explicitly in the fixed source paragraph. Conjecture 4.1 concerns a vertex bound under a cohomology-ring hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count of vertices is automatic from Fin 15 and the singleton field. The ninety tetrahedra and cardinality cap give dimension exactly three.",
+      "clause": "full-f-vector",
+      "conclusion": "Each copy of the vector predicate is an antecedent to the existence of a simplicial isomorphism between the two complexes.",
+      "definitions": "A face of dimension d contains d plus one vertices. Lines 12–13 count the faces with that cardinality.",
+      "dependencies": "The face count uses the cardinality of a filtered Finset, with equality of natural numbers to select each face dimension.",
+      "hypotheses": "Both complexes have 15 vertices, 105 edges, 180 triangles and 90 tetrahedra. The cap of four vertices per face excludes all higher-dimensional faces.",
+      "nonvacuity": "The paper reports that the Kühnel–Lassmann triangulation realizes the four specified counts.",
+      "quantifiers": "Lines 41 and 42 use this predicate independently for each universally quantified complex. The cap applies to every face.",
+      "scope_and_credit": "Lee–Lim–Nevo records these counts for the 1984 example and attributes uniqueness for this vector to Lutz. Theorem A establishes the vertex minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The criterion compares all faces, including the empty face. The identity permutation handles a complex compared with itself.",
+      "clause": "simplicial-isomorphism",
+      "conclusion": "The positive claim requires an isomorphism for every qualifying pair. A disproof would exhibit a qualifying pair admitting no such isomorphism.",
+      "definitions": "Equiv.Perm represents a bijection of the independently labeled vertex sets. The equivalence of face membership requires preservation in both directions.",
+      "dependencies": "Mathlib Equiv.Perm and Finset.map along its embedding encode the bijection and its induced operation on subsets.",
+      "hypotheses": "Line 45 follows the four antecedents requiring the f-vector and the torus homeomorphism for each complex.",
+      "nonvacuity": "The known construction supplies a qualifying object. Every other qualifying complex can be compared to it.",
+      "quantifiers": "For every qualifying pair, the target asks for one vertex permutation that matches face membership for every vertex subset.",
+      "scope_and_credit": "This is the positive direction of Lutz Conjecture 22 as restated in arXiv:2611.15358v1, which records it as open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The published example eliminates vacuity from an empty qualifying family. Isomorphic copies under relabeling all describe the same class.",
+      "clause": "known-construction-comparison",
+      "conclusion": "Uniqueness relative to the example and pairwise uniqueness imply each other because the example is in the family and isomorphisms can be composed.",
+      "definitions": "Simplicial isomorphisms admit inverses and compositions because they are vertex bijections that preserve faces in both directions.",
+      "dependencies": "The comparison uses the cited existence fact and composition and inversion of simplicial isomorphisms. The proposition expresses the pairwise version.",
+      "hypotheses": "The cited example has the stated topological type and complete f-vector, which are the same requirements imposed on both target arguments.",
+      "nonvacuity": "The construction is explicitly reported with the specified torus and the four face counts in the 2026 restatement.",
+      "quantifiers": "The pairwise universal quantifier allows the construction as one member. Conversely an isomorphism to the example for each member applies to both objects in any pair.",
+      "scope_and_credit": "Kühnel and Lassmann receive credit for the 1984 construction and Lutz for the uniqueness conjecture. The fixed paper states both roles.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "350633deeae74f69eb097bcaf52a52c016349357700f0f016cfbd7b65f9744c0",
+  "repository": "lean4human/L4H-20261210-182448-6756-LutzConjecture22ThreeTorusFVectorUniqueness",
+  "reviewer_operation": "site-review-FKs8e5nhnZ_9P8fY5PhvHXdVOwitE3FmXwf6olx_KYg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions cover two arbitrary finite complexes, the separate homeomorphism and full f-vector requirements for both, and simplicial isomorphism as the conclusion. The 1984 construction, as reported in arXiv:2611.15358v1, makes the pairwise target equivalent to uniqueness of that triangulation up to simplicial isomorphism. Section 1, paragraph 2 explicitly leaves this uniqueness open. Theorem A establishes the separate vertex minimum.",
+  "source_digest": "f34ff7bc041c4ddb96e1c4d13a2480e8c94410d967ce0d7ddce076a57265e69d",
+  "target_id": "proposition"
+}
