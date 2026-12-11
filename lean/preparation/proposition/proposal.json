@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ and $L$ be finite abstract simplicial complexes",
+      "id": "finite-complexes",
+      "lean_fragment": "structure LutzConjecture22Complex where\n  faces : Finset (Finset (Fin 15))\n  singleton_mem : ∀ v : Fin 15, {v} ∈ faces\n  downward_closed : ∀ {s t : Finset (Fin 15)}, s ∈ faces → t ⊆ s → t ∈ faces",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose geometric realizations are each homeomorphic to the three-torus $T^3=(S^1)^3$.",
+      "id": "three-torus-homeomorphisms",
+      "lean_fragment": "    Nonempty (LutzConjecture22Realization K ≃ₜ LutzConjecture22ThreeTorus) →\n    Nonempty (LutzConjecture22Realization L ≃ₜ LutzConjecture22ThreeTorus) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that both complexes have f-vector $(15,105,180,90)$.",
+      "id": "full-f-vector",
+      "lean_fragment": "def LutzConjecture22HasSpecifiedFVector (K : LutzConjecture22Complex) : Prop :=\n  lutzConjecture22FaceCount K 0 = 15 ∧\n  lutzConjecture22FaceCount K 1 = 105 ∧\n  lutzConjecture22FaceCount K 2 = 180 ∧\n  lutzConjecture22FaceCount K 3 = 90 ∧\n  (∀ s ∈ K.faces, s.card ≤ 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $K$ and $L$ be simplicially isomorphic?",
+      "id": "simplicial-isomorphism",
+      "lean_fragment": "def LutzConjecture22SimpliciallyIsomorphic (K L : LutzConjecture22Complex) : Prop :=\n  ∃ e : Equiv.Perm (Fin 15), ∀ s : Finset (Fin 15),\n    s ∈ K.faces ↔ s.map e.toEmbedding ∈ L.faces",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Kühnel and Lassmann constructed a triangulation with this f-vector, so the question equivalently asks whether every triangulation of $T^3$ with this f-vector is simplicially isomorphic to theirs.",
+      "id": "known-construction-comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ K L : LutzConjecture22Complex,\n    LutzConjecture22HasSpecifiedFVector K →\n    LutzConjecture22HasSpecifiedFVector L →\n    Nonempty (LutzConjecture22Realization K ≃ₜ LutzConjecture22ThreeTorus) →\n    Nonempty (LutzConjecture22Realization L ≃ₜ LutzConjecture22ThreeTorus) →\n    LutzConjecture22SimpliciallyIsomorphic K L",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9098e56d64c73a04150897d5fea91381cea13252",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses uniqueness as pairwise simplicial isomorphism for two arbitrary qualifying triangulations. It records each homeomorphism and each full face vector separately. The known construction makes this formulation equivalent to uniqueness relative to that construction.",
+      "credit": "Lee, Lim and Nevo credit Frank H. Lutz with Conjecture 22 in 2005, attribute the example to Kühnel and Lassmann in 1984, and explicitly record the fixed-vector uniqueness question as open in arXiv:2611.15358v1, Section 1, paragraph 2. Their Theorem A establishes the minimum vertex number.",
+      "motivation": "The known Kühnel–Lassmann triangulation has fifteen vertices and the prescribed four face counts. The conjecture asks whether those counts determine its simplicial isomorphism class among triangulations of the three-torus.",
+      "statement": "Let $K$ and $L$ be finite abstract simplicial complexes whose geometric realizations are each homeomorphic to the three-torus $T^3=(S^1)^3$. Suppose that both complexes have f-vector $(15,105,180,90)$. Must $K$ and $L$ be simplicially isomorphic?",
+      "title": "Lutz’s Conjecture 22 on the three-torus triangulation with f-vector (15,105,180,90)"
+    },
+    "zh": {
+      "contribution": "冻结目标将唯一性表述为任意两个符合条件的三角剖分必单纯同构，逐一保留两者各自的拓扑类型和完整面数条件。由已知构造的存在，这等价于每个符合条件的剖分都与该构造同构。",
+      "credit": "Lee、Lim 与 Nevo 在 arXiv:2611.15358v1 第 1 节第 2 段将猜想 22 归于 Frank H. Lutz 的 2005 年预印本，并明确将其列为开放问题。Kühnel 与 Lassmann 给出 1984 年构造，Lee、Lim 与 Nevo 的定理 A 证明顶点最小值。",
+      "motivation": "Kühnel 与 Lassmann 的三维环面三角剖分有十五个顶点和指定的四项面数。猜想问在三维环面的三角剖分中，这些面数能否唯一确定单纯同构类。",
+      "statement": "设 $K$ 和 $L$ 是两个有限抽象单纯复形，且其几何实现均同胚于三维环面 $T^3=(S^1)^3$。若两者的 f 向量均为 $(15,105,180,90)$，则 $K$ 与 $L$ 是否必然单纯同构？",
+      "title": "Lutz 猜想 22：指定 f 向量的三维环面三角剖分唯一性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-182448-6756-LutzConjecture22ThreeTorusFVectorUniqueness",
+  "review_scope": {
+    "boundary_cases": "Exactly ninety tetrahedra and the cardinality cap fix dimension three. All singleton vertices are present. Downward closure admits the empty face, which contributes no barycentric point because the coordinates must sum to one.",
+    "correspondence": {
+      "conclusion": "The positive conjecture asserts existence of a bijection of the two vertex sets that preserves face membership in both directions. A counterexample would be a pair that meets all hypotheses and lacks any such bijection.",
+      "correspondence": "Transport each fifteen-element vertex set to Fin 15. This preserves face counts, induces a coordinate-reindexing homeomorphism of realizations and identifies a vertex bijection with a permutation of Fin 15.",
+      "definitions": "The finite abstract complexes are downward-closed families of vertex subsets containing every singleton vertex face. Realization uses nonnegative real coordinates summing to one, with support in a face. The torus is the product of three copies of the unit circle in the complex plane.",
+      "hypotheses": "The realization of each of two arbitrary complexes must admit a homeomorphism to the three-torus. Each must have exactly 15 vertices, 105 edges, 180 triangles and 90 tetrahedra, with no higher-dimensional faces.",
+      "reviewer": "site-review-FKs8e5nhnZ_9P8fY5PhvHXdVOwitE3FmXwf6olx_KYg",
+      "scope": "The source treats vertex minimality and uniqueness as separate claims. Theorem A proves the three-dimensional vertex minimum. The target fixes the complete f-vector of the three-dimensional example and asserts its uniqueness up to simplicial isomorphism.",
+      "source_statement": "The fixed arXiv:2611.15358v1, Section 1, paragraph 2 attributes the uniqueness of the Kühnel–Lassmann three-torus triangulation for its f-vector to Lutz (2005), Conjecture 22. The paragraph reports the construction and all four counts."
+    },
+    "dependencies": "The target uses Mathlib Finset, the real and complex numbers, the complex unit sphere, homeomorphisms and vertex permutations. The cited example supplies existence. The topic CI carries out elaboration of the frozen statement.",
+    "domains": "Both complexes range over finite abstract simplicial complexes with fifteen actual vertices after independent relabeling. The realization carries the inherited topology on real barycentric coordinates and the torus carries the topology on the product of three circles.",
+    "nonvacuity": "The cited 1984 construction realizes the three-torus with these exact face counts. By using it as a member of the family and composing simplicial isomorphisms, pairwise uniqueness is equivalent to uniqueness relative to the example.",
+    "preparer": "site-publication-9098e56d64c73a04150897d5fea91381cea13252",
+    "reviewer": "site-review-FKs8e5nhnZ_9P8fY5PhvHXdVOwitE3FmXwf6olx_KYg",
+    "source_sha256": "f34ff7bc041c4ddb96e1c4d13a2480e8c94410d967ce0d7ddce076a57265e69d",
+    "target_digest": "c3138e2e824893511d1f6068c3fe5325b0d3047c9683f28fd8f1022eebb7f627"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frank H. Lutz"
+    ],
+    "locator": "Lutz (2005), Conjecture 22, as explicitly restated in Section 1, paragraph 2 of Lee–Lim–Nevo, arXiv:2611.15358v1.",
+    "path": "README.md",
+    "prior_credit": "Frank H. Lutz posed the fixed-f-vector uniqueness conjecture. Kühnel and Lassmann supplied the 15-vertex construction in 1984. Lee, Lim and Nevo establish the minimum of 15 in Theorem A and explicitly record the uniqueness question as open.",
+    "revision": "9098e56d64c73a04150897d5fea91381cea13252",
+    "sha256": "f34ff7bc041c4ddb96e1c4d13a2480e8c94410d967ce0d7ddce076a57265e69d"
+  },
+  "source_digest": "f34ff7bc041c4ddb96e1c4d13a2480e8c94410d967ce0d7ddce076a57265e69d",
+  "sources": {
+    "README.md": {
+      "sha256": "f34ff7bc041c4ddb96e1c4d13a2480e8c94410d967ce0d7ddce076a57265e69d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- A finite abstract simplicial complex on the vertex set `Fin 15`. -/\nstructure LutzConjecture22Complex where\n  faces : Finset (Finset (Fin 15))\n  singleton_mem : ∀ v : Fin 15, {v} ∈ faces\n  downward_closed : ∀ {s t : Finset (Fin 15)}, s ∈ faces → t ⊆ s → t ∈ faces\n\n/-- Count the faces of dimension `d`. -/\ndef lutzConjecture22FaceCount (K : LutzConjecture22Complex) (d : ℕ) : ℕ :=\n  (K.faces.filter (fun s => s.card = d + 1)).card\n\n/-- The full f-vector ends at dimension three. -/\ndef LutzConjecture22HasSpecifiedFVector (K : LutzConjecture22Complex) : Prop :=\n  lutzConjecture22FaceCount K 0 = 15 ∧\n  lutzConjecture22FaceCount K 1 = 105 ∧\n  lutzConjecture22FaceCount K 2 = 180 ∧\n  lutzConjecture22FaceCount K 3 = 90 ∧\n  (∀ s ∈ K.faces, s.card ≤ 4)\n\n/-- The barycentric realization with the topology inherited from the real coordinate space. -/\nabbrev LutzConjecture22Realization (K : LutzConjecture22Complex) :=\n  {x : Fin 15 → ℝ //\n    (∀ v, 0 ≤ x v) ∧\n    (∑ v : Fin 15, x v) = 1 ∧\n    (∃ s ∈ K.faces, ∀ v, x v ≠ 0 → v ∈ s)}\n\n/-- The product of three unit circles, with the product topology. -/\nabbrev LutzConjecture22ThreeTorus := Fin 3 → ↥(Metric.sphere (0 : ℂ) 1)\n\n/-- A vertex permutation matches the faces in both directions. -/\ndef LutzConjecture22SimpliciallyIsomorphic (K L : LutzConjecture22Complex) : Prop :=\n  ∃ e : Equiv.Perm (Fin 15), ∀ s : Finset (Fin 15),\n    s ∈ K.faces ↔ s.map e.toEmbedding ∈ L.faces\n\n/-- The uniqueness statement of Lutz's Conjecture 22. -/\ndef wishpool_target_prop : Prop :=\n  ∀ K L : LutzConjecture22Complex,\n    LutzConjecture22HasSpecifiedFVector K →\n    LutzConjecture22HasSpecifiedFVector L →\n    Nonempty (LutzConjecture22Realization K ≃ₜ LutzConjecture22ThreeTorus) →\n    Nonempty (LutzConjecture22Realization L ≃ₜ LutzConjecture22ThreeTorus) →\n    LutzConjecture22SimpliciallyIsomorphic K L\n",
+    "state": "preparing",
+    "target_digest": "c3138e2e824893511d1f6068c3fe5325b0d3047c9683f28fd8f1022eebb7f627"
+  },
+  "target_id": "proposition"
+}
